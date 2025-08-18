@@ -1,6 +1,13 @@
 import React from 'react';
 import { ExternalLink, Github, Eye } from 'lucide-react';
 import { motion } from 'framer-motion';
+import bussiness from '../assests/bussiness.png';
+import food from '../assests/food.png';
+import geno from '../assests/genocare.png';
+import insurance from '../assests/insurance.png';
+import invoice from '../assests/invoice.png';
+import travel from '../assests/travel.png';
+
 
 const Portfolio: React.FC = () => {
   const projects = [
@@ -10,7 +17,7 @@ const Portfolio: React.FC = () => {
       problem: 'Local grocery stores needed an online presence with delivery management and inventory tracking.',
       solution: 'Built a full-stack application with Spring Boot backend, React frontend, and MySQL database with AWS deployment.',
       techStack: ['Java', 'Spring Boot', 'React', 'MySQL', 'AWS', 'Stripe API'],
-      image: './src/assests/bussiness.png',
+      image: bussiness,
       liveDemo: 'https://pavan27dev.github.io/Financial-Services/',
       github: 'https://pavan27dev.github.io/Financial-Services/'
     },
@@ -20,7 +27,7 @@ const Portfolio: React.FC = () => {
       problem: 'Teams needed a centralized platform for project collaboration and task management.',
       solution: 'Developed a scalable web application with role-based access control and real-time notifications.',
       techStack: ['Spring Boot', 'React', 'PostgreSQL', 'Docker', 'JWT', 'WebSocket'],
-      image: './src/assests/food.png',
+      image: food,
       liveDemo: ' https://freelancingpavan27-art.github.io/foodmart/',
       github: ' https://freelancingpavan27-art.github.io/foodmart/'
     },
@@ -30,7 +37,7 @@ const Portfolio: React.FC = () => {
       problem: 'Teams needed a centralized platform for project collaboration and task management.',
       solution: 'Developed a scalable web application with role-based access control and real-time notifications.',
       techStack: ['Spring Boot', 'React', 'PostgreSQL', 'Docker', 'JWT', 'WebSocket'],
-      image: './src/assests/genocare.png',
+      image: geno,
       liveDemo: 'https://genocarescientific.com/',
       github: 'https://genocarescientific.com/'
     },
@@ -40,7 +47,7 @@ const Portfolio: React.FC = () => {
       problem: 'Users needed an intuitive way to track expenses and manage their personal finances.',
       solution: 'Created a responsive web app with data visualization, automated categorization, and financial insights.',
       techStack: ['Java', 'Spring Boot', 'React', 'Chart.js', 'MySQL', 'AWS'],
-      image: './src/assests/insurance.png',
+      image: insurance,
       liveDemo: 'https://pavan27dev.github.io/insurance_Agent/',
       github: 'https://pavan27dev.github.io/insurance_Agent/'
     },
@@ -50,7 +57,7 @@ const Portfolio: React.FC = () => {
       problem: 'Educational institutions needed a digital platform for remote learning and course management.',
       solution: 'Built a comprehensive LMS with video integration, quiz system, and analytics dashboard.',
       techStack: ['Spring Boot', 'React', 'MySQL', 'AWS S3', 'Video.js', 'PayPal API'],
-      image: './src/assests/invoice.png',
+      image: invoice,
       liveDemo: 'https://pavan27dev.github.io/invoice/',
       github: 'https://pavan27dev.github.io/invoice/'
     },
@@ -60,7 +67,7 @@ const Portfolio: React.FC = () => {
       problem: 'Travelers needed a seamless way to plan and book their trips online.',
       solution: 'Developed a user-friendly web application with integrated booking systems and real-time updates.',
       techStack: ['Spring Boot', 'React', 'MySQL', 'AWS S3', 'Stripe API'],
-      image: './src/assests/travel.png',
+      image: travel,
       liveDemo: ' https://freelancingpavan27-art.github.io/travel-platform/',
       github: ' https://freelancingpavan27-art.github.io/travel-platform/'
     }

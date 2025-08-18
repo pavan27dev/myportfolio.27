@@ -1,6 +1,7 @@
 import React from 'react';
 import { Award, Download } from 'lucide-react';
 import { motion } from 'framer-motion';
+import about from "../assests/Green Blue Modern P Logo (1).png"
 
 const About: React.FC = () => {
   const skills = [
@@ -71,7 +72,7 @@ const About: React.FC = () => {
           >
             <div className="relative inline-block mb-8">
               <img
-                src="./src/assests/Green Blue Modern P Logo (1).png"
+                src={about}
                 alt="Professional photo"
                 className="w-80 h-80 object-cover rounded-2xl shadow-2xl"
               />
