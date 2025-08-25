@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rental Assistant Chatbot</title>
+  <style>
+    /* Floating Button */
+    #chatbot-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2563eb;
+      color: white;
+      font-size: 24px;
+      padding: 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 1000;
+      transition: all 0.3s;
+    }
+    #chatbot-button:hover {
+      background: #1e40af;
+    }
+
+    /* Chat Window */
+    #chat-window {
+      display: none;
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 320px;
+      max-height: 450px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      overflow: hidden;
+      flex-direction: column;
+      z-index: 1000;
+      font-family: Arial, sans-serif;
+    }
+
+    .chat-header {
+      background: #2563eb;
+      color: white;
+      padding: 12px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .chat-body {
+      padding: 10px;
+      height: 320px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+
+    .chat-footer {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    .chat-footer input {
+      flex: 1;
+      border: none;
+      padding: 8px;
+    }
+
+    .chat-footer button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    /* Messages */
+    .user {
+      text-align: right;
+      background: #2563eb;
+      color: white;
+      margin: 5px;
+      padding: 6px 10px;
+      border-radius: 10px 0 10px 10px;
+      display: inline-block;
+      max-width: 80%;
+      word-wrap: break-word;
+    }
+
+    .bot {
+      text-align: left;
+      background: #f1f1f1;
+      margin: 5px;
+      padding: 6px 10px;
+      border-radius: 0 10px 10px 10px;
+      display: inline-block;
+      max-width: 80%;
+      word-wrap: break-word;
+    }
+
+    /* WhatsApp Button */
+    .whatsapp-btn {
+      display: inline-block;
+      background: #25d366;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .whatsapp-btn:hover {
+      background: #1ebe5b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Chat Button -->
+  <div id="chatbot-button">💬</div>
+
+  <!-- Chat Window -->
+  <div id="chat-window">
+    <div class="chat-header">🏠 Rental Assistant</div>
+    <div class="chat-body" id="chat-body"></div>
+    <div class="chat-footer">
+      <input type="text" id="chat-input" placeholder="Ask about rentals...">
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatbotBtn = document.getElementById("chatbot-button");
+    const chatWindow = document.getElementById("chat-window");
+    const chatBody = document.getElementById("chat-body");
+    const chatInput = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("send-btn");
+
+    // Toggle chat window
+    chatbotBtn.addEventListener("click", () => {
+      chatWindow.style.display = (chatWindow.style.display === "block") ? "none" : "block";
+    });
+
+    // Add message to chat
+    function addMessage(message, sender) {
+      const msgDiv = document.createElement("div");
+      msgDiv.className = sender;
+      msgDiv.innerHTML = message;  // allow buttons/links
+      chatBody.appendChild(msgDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    // Bot reply logic
+    function botReply(userMsg) {
+      let reply = "Sorry, I didn’t understand. Let me connect you to customer care.<br>";
+      reply += '<a href="https://wa.me/917660889883?text=Hello!%20I%20need%20rental%20details" target="_blank" class="whatsapp-btn">💬 Chat on WhatsApp</a>';
+
+      if (userMsg.includes("2bhk")) reply = "A 2BHK starts from $800/month.";
+      else if (userMsg.includes("3bhk")) reply = "A 3BHK starts from $1200/month.";
+      else if (userMsg.includes("rent")) reply = "Rentals start from $700 depending on location.";
+      else if (userMsg.includes("g+1")) reply = "Yes, we have G+1 houses available.";
+      else if (userMsg.includes("square feet")) reply = "Sizes range from 900 sq.ft to 2000 sq.ft.";
+      else if (userMsg.includes("whatsapp") || userMsg.includes("customer care") || userMsg.includes("talk to human")) {
+        reply = 'Click below to connect with customer support:<br><a href="https://wa.me/917660889883?text=Hello!%20I%20want%20to%20know%20about%20rentals" target="_blank" class="whatsapp-btn">💬 Chat on WhatsApp</a>';
+      }
+
+      setTimeout(() => addMessage(reply, "bot"), 500);
+    }
+
+    // Send message
+    sendBtn.addEventListener("click", () => {
+      const userMsg = chatInput.value.toLowerCase();
+      if (userMsg.trim() === "") return;
+      addMessage(userMsg, "user");
+      chatInput.value = "";
+      botReply(userMsg);
+    });
+  </script>
+
+</body>
+</html>
